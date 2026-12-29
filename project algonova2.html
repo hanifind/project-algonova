@@ -1,0 +1,834 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Study Mission Control</title>
+
+<style>
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: white;
+    color: black;
+}
+
+
+header {
+    background: #172338;
+    padding: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #55aaff;
+    font-size: 23px;
+}
+
+.logo span {
+    color: cadetblue;
+}
+
+.status {
+    color: greenyellow;
+    font-size: 13px;
+}
+
+
+.container {
+    padding: 25px;
+}
+
+.welcome {
+    margin-bottom: 25px;
+}
+
+.welcome h1 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    color: #b8c7dc;
+}
+
+
+.statistic {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: burlywood;
+    color: black;
+    padding: 20px;
+    border-radius: 12px;
+    border: 2px solid #30415b;
+}
+
+.stat-card h3 {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.stat-card h2 {
+    font-size: 27px;
+}
+
+
+.study-section,
+.grade-section {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    border: 2px solid #30415b;
+    margin-bottom: 22px;
+}
+
+.section-title {
+    margin-bottom: 18px;
+}
+
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 1250px;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid black;
+    padding: 9px;
+    text-align: center;
+}
+
+th {
+    background: rgb(0, 153, 255);
+    color: whitesmoke;
+}
+
+td {
+    background: white;
+}
+
+.subject-input {
+    width: 125px;
+    padding: 8px;
+    border: 1px solid #40516b;
+    border-radius: 6px;
+    background: white;
+    color: rgb(69, 67, 67);
+}
+
+.time-input {
+    width: 110px;
+    padding: 7px;
+    border: 1px solid cadetblue;
+    border-radius: 6px;
+    background: white;
+    color: rgb(69, 67, 67);
+}
+
+/* BUTTONS */
+button {
+    border: none;
+    border-radius: 7px;
+    padding: 11px 15px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.add-button,
+.save-button,
+.alarm-button {
+    background: cadetblue;
+    color: white;
+}
+
+.stop-button,
+.delete-button {
+    background: #b94b4b;
+    color: white;
+}
+
+.delete-button {
+    padding: 8px;
+    margin: 0;
+}
+
+.alarm-status {
+    color: greenyellow;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+/* LEARNING TARGETS */
+.grade-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 0;
+    border-bottom: 1px solid #30415b;
+}
+
+.grade-input {
+    width: 75px;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid cadetblue;
+    background: #101827;
+    color: white;
+}
+
+/* RESPONSIVE */
+@media(max-width: 650px) {
+
+    .container {
+        padding: 15px;
+    }
+
+    .statistic {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        padding: 16px;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2 class="logo">STUDY <span>CONTROL</span></h2>
+    <p class="status">● SISTEM ONLINE</p>
+</header>
+
+<main class="container">
+
+    <!-- WELCOME -->
+
+    <section class="welcome">
+        <h1>Welcome Student</h1>
+        <p>You are smart because you're learning.</p>
+    </section>
+
+    <!-- STATISTICS -->
+
+    <section class="statistic">
+
+        <div class="stat-card">
+            <h3>Total Tasks</h3>
+            <h2>10</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Completed Tasks</h3>
+            <h2>5</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Mission Progress</h3>
+            <h2>50%</h2>
+        </div>
+
+    </section>
+
+    <!-- WEEKLY STUDY SCHEDULE -->
+
+    <section class="study-section">
+
+        <h2 class="section-title">
+            Weekly Study Schedule
+        </h2>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th rowspan="2">No.</th>
+
+                        <th colspan="2">Senin</th>
+                        <th colspan="2">Selasa</th>
+                        <th colspan="2">Rabu</th>
+                        <th colspan="2">Kamis</th>
+                        <th colspan="2">Jumat</th>
+                        <th colspan="2">Sabtu</th>
+
+                        <th rowspan="2">Aksi</th>
+                    </tr>
+
+                    <tr>
+
+                        <th>Mata Pelajaran</th>
+                        <th>Jam</th>
+
+                        <th>Mata Pelajaran</th>
+                        <th>Jam</th>
+
+                        <th>Mata Pelajaran</th>
+                        <th>Jam</th>
+
+                        <th>Mata Pelajaran</th>
+                        <th>Jam</th>
+
+                        <th>Mata Pelajaran</th>
+                        <th>Jam</th>
+
+                        <th>Mata Pelajaran</th>
+                        <th>Jam</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="scheduleBody"></tbody>
+
+            </table>
+
+        </div>
+
+        <button class="add-button" onclick="addScheduleRow()">
+            + Tambah Baris
+        </button>
+
+        <button class="save-button" onclick="saveSchedule()">
+            Simpan Jadwal
+        </button>
+
+        <br>
+
+        <button class="alarm-button" id="enableAlarm">
+            Aktifkan Alarm
+        </button>
+
+        <button class="stop-button" onclick="stopAlarm()">
+            Stop Alarm
+        </button>
+
+        <p class="alarm-status" id="alarmStatus">
+            Alarm belum aktif.
+        </p>
+
+    </section>
+
+    <!-- LEARNING TARGETS -->
+
+    <section class="grade-section">
+
+        <h2 class="section-title">Learning Targets</h2>
+
+        <div class="grade-item">
+            <label>Matematika</label>
+            <input class="grade-input"
+                   type="number" min="0" max="100" value="85">
+        </div>
+
+        <div class="grade-item">
+            <label>Informatika</label>
+            <input class="grade-input"
+                   type="number" min="0" max="100" value="90">
+        </div>
+
+        <div class="grade-item">
+            <label>Bahasa Inggris</label>
+            <input class="grade-input"
+                   type="number" min="0" max="100" value="88">
+        </div>
+
+        <div class="grade-item">
+            <label>PAI</label>
+            <input class="grade-input"
+                   type="number" min="0" max="100" value="85">
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+
+// =================================
+// 1. DATA HARI
+// =================================
+
+const days = [
+    "Senin",
+    "Selasa",
+    "Rabu",
+    "Kamis",
+    "Jumat",
+    "Sabtu"
+];
+
+let schedules = [];
+
+let audioContext;
+let alarmEnabled = false;
+let alarmInterval = null;
+
+const triggered = new Set();
+
+const scheduleBody =
+    document.getElementById("scheduleBody");
+
+
+// =================================
+// 2. MEMBUAT BARIS JADWAL
+// =================================
+
+function addScheduleRow(values = []) {
+
+    const row = document.createElement("tr");
+
+    const numberCell = document.createElement("td");
+
+    numberCell.textContent =
+        scheduleBody.children.length + 1;
+
+    row.appendChild(numberCell);
+
+    days.forEach((day, index) => {
+
+        // MATA PELAJARAN
+
+        const subjectCell = document.createElement("td");
+
+        const subject = document.createElement("input");
+
+        subject.type = "text";
+        subject.className = "subject-input";
+        subject.placeholder = "Mata pelajaran";
+
+        subject.value = values[index]?.subject || "";
+
+        subjectCell.appendChild(subject);
+
+        row.appendChild(subjectCell);
+
+
+        // JAM DI SAMPING MATA PELAJARAN
+
+        const timeCell = document.createElement("td");
+
+        const time = document.createElement("input");
+
+        time.type = "time";
+        time.className = "time-input";
+
+        time.value = values[index]?.time || "";
+
+        timeCell.appendChild(time);
+
+        row.appendChild(timeCell);
+
+    });
+
+
+    // TOMBOL HAPUS
+
+    const actionCell = document.createElement("td");
+
+    const deleteButton = document.createElement("button");
+
+    deleteButton.className = "delete-button";
+    deleteButton.textContent = "Hapus";
+
+    deleteButton.onclick = function() {
+
+        row.remove();
+
+        updateRowNumbers();
+
+    };
+
+    actionCell.appendChild(deleteButton);
+
+    row.appendChild(actionCell);
+
+    scheduleBody.appendChild(row);
+
+}
+
+
+// =================================
+// 3. UPDATE NOMOR BARIS
+// =================================
+
+function updateRowNumbers() {
+
+    Array.from(scheduleBody.children).forEach(
+        (row, index) => {
+
+            row.children[0].textContent = index + 1;
+
+        }
+    );
+
+}
+
+
+// =================================
+// 4. MEMBACA DATA TABEL
+// =================================
+
+function collectSchedules() {
+
+    const result = [];
+
+    Array.from(scheduleBody.children).forEach(
+        (row, rowIndex) => {
+
+            days.forEach((day, dayIndex) => {
+
+                const subjectCell =
+                    row.children[1 + dayIndex * 2];
+
+                const timeCell =
+                    row.children[2 + dayIndex * 2];
+
+                const subject =
+                    subjectCell.children[0].value.trim();
+
+                const time =
+                    timeCell.children[0].value;
+
+                if (subject && time) {
+
+                    result.push({
+
+                        day: dayIndex + 1,
+                        dayName: day,
+                        subject: subject,
+                        time: time,
+                        rowIndex: rowIndex
+
+                    });
+
+                }
+
+            });
+
+        }
+    );
+
+    return result;
+
+}
+
+
+// =================================
+// 5. SIMPAN JADWAL
+// =================================
+
+function saveSchedule() {
+
+    const tableData =
+        Array.from(scheduleBody.children).map(row => {
+
+            return days.map((day, index) => {
+
+                const subjectCell =
+                    row.children[1 + index * 2];
+
+                const timeCell =
+                    row.children[2 + index * 2];
+
+                return {
+
+                    subject: subjectCell.children[0].value,
+                    time: timeCell.children[0].value
+
+                };
+
+            });
+
+        });
+
+    localStorage.setItem(
+        "studySchedulesV2",
+        JSON.stringify(tableData)
+    );
+
+    schedules = collectSchedules();
+
+    triggered.clear();
+
+    document.getElementById("alarmStatus").textContent =
+        "Jadwal berhasil disimpan!";
+
+}
+
+
+// =================================
+// 6. MUAT JADWAL
+// =================================
+
+function loadSchedule() {
+
+    const saved =
+        localStorage.getItem("studySchedulesV2");
+
+    if (saved) {
+
+        try {
+
+            const data = JSON.parse(saved);
+
+            if (Array.isArray(data)) {
+
+                data.forEach(row => addScheduleRow(row));
+
+            } else {
+
+                for (let i = 0; i < 5; i++) {
+                    addScheduleRow();
+                }
+
+            }
+
+        } catch (error) {
+
+            localStorage.removeItem("studySchedulesV2");
+
+            for (let i = 0; i < 5; i++) {
+                addScheduleRow();
+            }
+
+        }
+
+    } else {
+
+        // LIMA BARIS DEFAULT
+
+        for (let i = 0; i < 5; i++) {
+            addScheduleRow();
+        }
+
+    }
+
+    schedules = collectSchedules();
+
+}
+
+
+// =================================
+// 7. AKTIFKAN ALARM
+// =================================
+
+async function enableAlarm() {
+
+    try {
+
+        const AudioContextClass =
+            window.AudioContext ||
+            window.webkitAudioContext;
+
+        if (!AudioContextClass) {
+
+            throw new Error("Audio tidak didukung.");
+
+        }
+
+        if (!audioContext) {
+
+            audioContext = new AudioContextClass();
+
+        }
+
+        if (audioContext.state === "suspended") {
+
+            await audioContext.resume();
+
+        }
+
+        // BACA JADWAL TERBARU DARI TABEL
+
+        schedules = collectSchedules();
+
+        alarmEnabled = true;
+
+        document.getElementById("alarmStatus").textContent =
+            "Alarm aktif! Jadwal sedang dipantau.";
+
+    } catch (error) {
+
+        document.getElementById("alarmStatus").textContent =
+            "Gagal mengaktifkan alarm.";
+
+    }
+
+}
+
+
+// =================================
+// 8. SUARA ALARM
+// =================================
+
+function playAlarm() {
+
+    if (!audioContext) return;
+
+    if (alarmInterval) return;
+
+    function ring() {
+
+        const oscillator =
+            audioContext.createOscillator();
+
+        const gain =
+            audioContext.createGain();
+
+        oscillator.type = "square";
+
+        oscillator.frequency.value = 880;
+
+        gain.gain.setValueAtTime(
+            0.12,
+            audioContext.currentTime
+        );
+
+        oscillator.connect(gain);
+
+        gain.connect(audioContext.destination);
+
+        oscillator.start();
+
+        oscillator.stop(
+            audioContext.currentTime + 0.35
+        );
+
+    }
+
+    ring();
+
+    alarmInterval = setInterval(ring, 1000);
+
+}
+
+
+// =================================
+// 9. STOP ALARM
+// =================================
+
+function stopAlarm() {
+
+    if (alarmInterval) {
+
+        clearInterval(alarmInterval);
+
+        alarmInterval = null;
+
+    }
+
+    document.getElementById("alarmStatus").textContent =
+        "Alarm dihentikan.";
+
+}
+
+
+// =================================
+// 10. CEK JADWAL OTOMATIS
+// =================================
+
+function checkSchedule() {
+
+    if (!alarmEnabled) return;
+
+    const now = new Date();
+
+    // JavaScript: Minggu = 0
+    // Senin = 1 sampai Sabtu = 6
+
+    const currentDay = now.getDay();
+
+    const currentTime =
+        String(now.getHours()).padStart(2, "0") +
+        ":" +
+        String(now.getMinutes()).padStart(2, "0");
+
+    const today = now.toDateString();
+
+    schedules.forEach(schedule => {
+
+        const key =
+            today + "-" +
+            schedule.day + "-" +
+            schedule.rowIndex + "-" +
+            schedule.time;
+
+        if (
+
+            currentDay === schedule.day &&
+
+            currentTime === schedule.time &&
+
+            !triggered.has(key)
+
+        ) {
+
+            triggered.add(key);
+
+            playAlarm();
+
+            document.getElementById("alarmStatus").textContent =
+                "Waktunya belajar " +
+                schedule.subject +
+                " (" + schedule.dayName + ")!";
+
+        }
+
+    });
+
+}
+
+
+// =================================
+// 11. EVENT LISTENERS
+// =================================
+
+document.getElementById("enableAlarm")
+    .addEventListener("click", enableAlarm);
+
+
+// CEK WAKTU SETIAP DETIK
+
+setInterval(checkSchedule, 1000);
+
+
+// MUAT DATA SAAT WEBSITE DIBUKA
+
+loadSchedule();
+
+</script>
+
+</body>
+</html>
